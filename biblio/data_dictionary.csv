@@ -1,0 +1,87 @@
+table,column,namespace,term_iri,definition
+references.csv,isReferencedBy,dcterms,http://purl.org/dc/terms/isReferencedBy,The ESA document that cites the reference (documents.csv identifier).
+references.csv,scientificName,dwc,http://rs.tdwg.org/dwc/terms/scientificName,"Focal (listed) taxon of the ESA document, verbatim from ECOS."
+references.csv,taxonID,dwc,http://rs.tdwg.org/dwc/terms/taxonID,GBIF Backbone Taxonomy usage matched to scientificName (https://www.gbif.org/species/<key>).
+references.csv,acceptedNameUsage,dwc,http://rs.tdwg.org/dwc/terms/acceptedNameUsage,Accepted GBIF name of the matched usage (differs from scientificName for synonyms).
+references.csv,taxonRank,dwc,http://rs.tdwg.org/dwc/terms/taxonRank,"Rank of the matched GBIF usage (SPECIES, SUBSPECIES, VARIETY, ...)."
+references.csv,taxonomicStatus,dwc,http://rs.tdwg.org/dwc/terms/taxonomicStatus,"GBIF status of the matched usage (ACCEPTED, SYNONYM, DOUBTFUL, ...)."
+references.csv,kingdom,dwc,http://rs.tdwg.org/dwc/terms/kingdom,Kingdom in the GBIF Backbone Taxonomy.
+references.csv,phylum,dwc,http://rs.tdwg.org/dwc/terms/phylum,Phylum (division for plants) in the GBIF Backbone Taxonomy.
+references.csv,class,dwc,http://rs.tdwg.org/dwc/terms/class,"Class in the GBIF Backbone Taxonomy; empty for ray-finned fishes, which the backbone places in no class."
+references.csv,order,dwc,http://rs.tdwg.org/dwc/terms/order,Order in the GBIF Backbone Taxonomy.
+references.csv,family,dwc,http://rs.tdwg.org/dwc/terms/family,Family in the GBIF Backbone Taxonomy.
+references.csv,genus,dwc,http://rs.tdwg.org/dwc/terms/genus,Genus in the GBIF Backbone Taxonomy.
+references.csv,gbifMatchType,esabib,,"GBIF species-match result: EXACT, FUZZY, HIGHERRANK (matched only at genus or above) or NONE."
+references.csv,documentType,esabib,,"Type of the citing document: SSA (species status assessment), RCV (recovery plan), RVW (5-year review) or CHD (critical-habitat or listing rule)."
+references.csv,documentIndex,esabib,,"Sequence number distinguishing documents of the same species, type and date."
+references.csv,documentDate,esabib,,Date of the citing document (ISO 8601).
+references.csv,referenceNumber,esabib,,Position of the row within the citing document (1-based).
+references.csv,identifier,dcterms,http://purl.org/dc/terms/identifier,"Key identifying the same work across documents: 'doi:' + the DOI where printed, otherwise the normalized first-author surname, year and first 80 characters of the title (empty for in-text-only and attachment rows)."
+references.csv,referenceSection,esabib,,Index of the reference section in the document that held the entry (0-based).
+references.csv,entryNumber,esabib,,Position of the entry within its reference section (0-based).
+references.csv,referenceSource,esabib,,"Where the reference was found: reference_list, docket_reference_list, docket_attachment or intext_only."
+references.csv,bibliographicCitation,dcterms,http://purl.org/dc/terms/bibliographicCitation,The reference exactly as printed in the document (or the docket attachment title).
+references.csv,verbatimCreator,esabib,,"Author string as parsed from the reference, before splitting into names."
+references.csv,creator,dcterms,http://purl.org/dc/terms/creator,"Authors of the reference, separated by '; '."
+references.csv,firstCreator,esabib,,Surname of the first author.
+references.csv,date,dcterms,http://purl.org/dc/terms/date,Publication year of the reference.
+references.csv,title,dcterms,http://purl.org/dc/terms/title,Title of the reference.
+references.csv,source,dcterms,http://purl.org/dc/terms/source,"Journal, book, report series or publisher the reference appeared in (GBIF Literature References usage)."
+references.csv,volume,bibo,http://purl.org/ontology/bibo/volume,Volume.
+references.csv,issue,bibo,http://purl.org/ontology/bibo/issue,Issue or number.
+references.csv,pages,bibo,http://purl.org/ontology/bibo/pages,Page range or page count as printed.
+references.csv,doi,bibo,http://purl.org/ontology/bibo/doi,DOI printed in the reference.
+references.csv,uri,bibo,http://purl.org/ontology/bibo/uri,URL printed in the reference.
+references.csv,type,dcterms,http://purl.org/dc/terms/type,"Reference type: journal_article, report_or_gray, thesis, federal_register, personal_communication, other, unknown, intext_stub (intext_only rows) or docket_attachment_title."
+references.csv,parser,esabib,,"How the fields were produced: rules (reference-list parser), intext (in-text citation) or attachment_title."
+references.csv,inSCIE,esabib,,Venue is a Web of Science Science Citation Index Expanded journal.
+references.csv,inSSCI,esabib,,Venue is a Web of Science Social Sciences Citation Index journal.
+references.csv,inESCI,esabib,,Venue is a Web of Science Emerging Sources Citation Index journal.
+references.csv,wosMatchMethod,esabib,,"How the venue matched a Web of Science journal (title, including expanded abbreviations; or issn); empty if it did not."
+references.csv,wosCategories,esabib,,Web of Science subject categories of the matched journal.
+references.csv,likelyPeerReviewed,esabib,,Venue is a Web of Science journal (or a resolved journal article).
+references.csv,qaFlags,esabib,,"Parser quality flags, separated by ';'."
+references.csv,docketDocument,esabib,,regulations.gov document ID the docket row came from.
+references.csv,docketID,esabib,,regulations.gov docket ID of a docket row.
+references.csv,mentionCount,esabib,,"Times the citing document's text cites the reference, as first-author surname (or corporate acronym) + year, e.g. '(Smith et al. 2004)' or 'Smith (2004)'. For docket rows, counted in the rule's text. 0 = listed but never cited in the text (or cited in a form the matcher misses)."
+references.csv,mentionCountShared,esabib,,"Another reference in the same document has the same first author and year (e.g. 2004a, 2004b), so mentionCount is the shared total, an upper bound for each."
+documents.csv,identifier,dcterms,http://purl.org/dc/terms/identifier,"Document identifier: species, type, index and date (file name without extension)."
+documents.csv,pdfFile,esabib,,Path of the source file when the dataset was built.
+documents.csv,scientificName,dwc,http://rs.tdwg.org/dwc/terms/scientificName,"Focal (listed) taxon of the ESA document, verbatim from ECOS."
+documents.csv,taxonID,dwc,http://rs.tdwg.org/dwc/terms/taxonID,GBIF Backbone Taxonomy usage matched to scientificName (https://www.gbif.org/species/<key>).
+documents.csv,acceptedNameUsage,dwc,http://rs.tdwg.org/dwc/terms/acceptedNameUsage,Accepted GBIF name of the matched usage (differs from scientificName for synonyms).
+documents.csv,taxonRank,dwc,http://rs.tdwg.org/dwc/terms/taxonRank,"Rank of the matched GBIF usage (SPECIES, SUBSPECIES, VARIETY, ...)."
+documents.csv,taxonomicStatus,dwc,http://rs.tdwg.org/dwc/terms/taxonomicStatus,"GBIF status of the matched usage (ACCEPTED, SYNONYM, DOUBTFUL, ...)."
+documents.csv,kingdom,dwc,http://rs.tdwg.org/dwc/terms/kingdom,Kingdom in the GBIF Backbone Taxonomy.
+documents.csv,phylum,dwc,http://rs.tdwg.org/dwc/terms/phylum,Phylum (division for plants) in the GBIF Backbone Taxonomy.
+documents.csv,class,dwc,http://rs.tdwg.org/dwc/terms/class,"Class in the GBIF Backbone Taxonomy; empty for ray-finned fishes, which the backbone places in no class."
+documents.csv,order,dwc,http://rs.tdwg.org/dwc/terms/order,Order in the GBIF Backbone Taxonomy.
+documents.csv,family,dwc,http://rs.tdwg.org/dwc/terms/family,Family in the GBIF Backbone Taxonomy.
+documents.csv,genus,dwc,http://rs.tdwg.org/dwc/terms/genus,Genus in the GBIF Backbone Taxonomy.
+documents.csv,gbifMatchType,esabib,,"GBIF species-match result: EXACT, FUZZY, HIGHERRANK (matched only at genus or above) or NONE."
+documents.csv,type,dcterms,http://purl.org/dc/terms/type,"Document type: RVW, RCV, SSA, CHD or DOCKET (see references.csv documentType)."
+documents.csv,documentIndex,esabib,,"Sequence number distinguishing documents of the same species, type and date."
+documents.csv,date,dcterms,http://purl.org/dc/terms/date,Date of the document (ISO 8601).
+documents.csv,numPages,bibo,http://purl.org/ontology/bibo/numPages,Number of pages.
+documents.csv,ocrPages,esabib,,Pages whose text came from OCR.
+documents.csv,ocrNeededUnavailable,esabib,,Image-only pages that needed OCR but got none.
+documents.csv,garbledPages,esabib,,Pages whose text layer was unreadable (bad font encoding).
+documents.csv,ocrEngine,esabib,,"OCR engine used, if any."
+documents.csv,lineCount,esabib,,Lines of text extracted.
+documents.csv,pdfRepaired,esabib,,The PDF was damaged and auto-repaired.
+documents.csv,externalReferences,esabib,,"The document says its references are held elsewhere (e.g., in a regulations.gov docket)."
+documents.csv,citedDockets,esabib,,"regulations.gov docket IDs named in the document, separated by ';'."
+documents.csv,referenceSectionCount,esabib,,Reference sections found.
+documents.csv,referenceCount,esabib,,References from the document's own reference list(s).
+documents.csv,intextOnlyCount,esabib,,"In-text (author, year) citations kept as intext_only rows (documents with no list)."
+documents.csv,docketReferenceCount,esabib,,References from the reference lists of the document's docket.
+documents.csv,docketAttachmentCount,esabib,,Docket attachments recorded by title.
+documents.csv,intextCitationCount,esabib,,"Distinct (author, year) citations in the body text."
+documents.csv,intextUnmatchedCount,esabib,,Body-text citations with no matching reference-list entry.
+documents.csv,referenceSections,esabib,,"Reference sections as 'p<page>:<method>/<segmentation>:<entries>', separated by '; '."
+documents.csv,sourceFormat,esabib,,Format the text was read from when not PDF (docx).
+documents.csv,ocrPolicy,esabib,,OCR policy used for the document.
+documents.csv,pageErrors,esabib,,Pages the PDF reader could not open.
+documents.csv,ocrSkippedPages,esabib,,Image-only pages not OCR'd because the references were found in the text layer.
+documents.csv,supportingDocument,esabib,,A rule's supporting document from its docket (its references are counted under the rule).
+documents.csv,docketID,esabib,,regulations.gov docket ID of a supporting document.
