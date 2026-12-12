@@ -45,6 +45,18 @@ references.csv,docketDocument,esabib,,regulations.gov document ID the docket row
 references.csv,docketID,esabib,,regulations.gov docket ID of a docket row.
 references.csv,mentionCount,esabib,,"Times the citing document's text cites the reference, as first-author surname (or corporate acronym) + year, e.g. '(Smith et al. 2004)' or 'Smith (2004)'. For docket rows, counted in the rule's text. 0 = listed but never cited in the text (or cited in a form the matcher misses)."
 references.csv,mentionCountShared,esabib,,"Another reference in the same document has the same first author and year (e.g. 2004a, 2004b), so mentionCount is the shared total, an upper bound for each."
+references.csv,matchSource,esabib,,"How the DOI lookup ended: crossref (found by searching the citation text), crossref_doi (the printed DOI was confirmed), openalex_search, openalex_doi or crossref->openalex (found through OpenAlex in a first pass), unresolved (searched, no close match), skipped_gray (report, grey literature or Federal Register citation without a printed DOI; not searched), skipped_type (personal communication or unpublished; not searched) or no_title (no title to search on)."
+references.csv,matchScore,esabib,,"Match score of the accepted record: title similarity (0-100) plus 5 for the same year or minus 25 for a year more than 1 apart, plus 5 if the first-author surname matches or minus 10 if not. Matches need at least 88; 100 for a confirmed printed DOI."
+references.csv,doiResolved,esabib,,"DOI added by the lookup (Crossref or OpenAlex). Kept apart from doi, which holds only DOIs printed in the reference."
+references.csv,titleResolved,esabib,,"Title of the matched record, as given by Crossref or OpenAlex."
+references.csv,yearResolved,esabib,,Publication year of the matched record.
+references.csv,workType,esabib,,"Work type of the matched record (Crossref or OpenAlex vocabulary, e.g. journal-article, book-chapter)."
+references.csv,venue,esabib,,Journal or book of the matched record.
+references.csv,sourceType,esabib,,"OpenAlex source type of the matched record (journal, conference, repository...); empty for Crossref matches."
+references.csv,issnL,esabib,,Linking ISSN of the matched journal (OpenAlex matches only).
+references.csv,issns,esabib,,ISSNs of the matched journal; used to match Web of Science journals (wosMatchMethod = issn).
+references.csv,citedByCount,esabib,,Citations to the matched work counted by Crossref or OpenAlex when the lookup ran (December 2026).
+references.csv,openalexId,esabib,,OpenAlex work ID of the matched record (OpenAlex matches only).
 documents.csv,identifier,dcterms,http://purl.org/dc/terms/identifier,"Document identifier: species, type, index and date (file name without extension)."
 documents.csv,pdfFile,esabib,,Path of the source file when the dataset was built.
 documents.csv,scientificName,dwc,http://rs.tdwg.org/dwc/terms/scientificName,"Focal (listed) taxon of the ESA document, verbatim from ECOS."
